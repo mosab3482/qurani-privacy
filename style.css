@@ -1,0 +1,165 @@
+/* QuraniSD privacy policy.
+   Idea: a plain reference document. Headings sit in a left rail on wide screens, text in a reading column.
+   One typeface (IBM Plex Sans, self-hosted: this page loads nothing from other servers), one green, no motion. */
+
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/ibm-plex-sans-600.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #fdfdfc;
+  --ink: #15201b;
+  --muted: #55625c;
+  --line: #dde3df;
+  --accent: #0e5a45;
+  --sans: "IBM Plex Sans", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --arabic: "Noto Naskh Arabic", "Segoe UI", "Geeza Pro", Tahoma, serif;
+  --rail: 13rem;
+  --gutter: 2.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1512;
+    --ink: #e7eeea;
+    --muted: #9db0a6;
+    --line: #26312b;
+    --accent: #72d3b1;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+/* Masthead */
+.head { padding-top: 1rem; }
+.app {
+  margin: 0 0 3rem;
+  font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1rem;
+}
+.app-ar { font-family: var(--arabic); font-weight: 400; color: var(--muted); }
+h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.meta { margin: 1rem 0 0; color: var(--muted); }
+
+/* Opening statement */
+.lead {
+  margin: 3.5rem 0 1.5rem;
+  max-width: 32em;
+  font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.75rem);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+/* Sections: heading in the rail, text in the column */
+section { padding: 2.25rem 0; }
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  font-weight: 600;
+}
+.body { min-width: 0; max-width: 40rem; }
+.body > * { margin-top: 0; margin-bottom: 1rem; }
+.body > :last-child { margin-bottom: 0; }
+
+ul { margin: 0; padding-left: 1.2rem; }
+li { padding-left: 0.2rem; }
+li + li { margin-top: 0.6rem; }
+li::marker { color: var(--muted); }
+
+@media (min-width: 52rem) {
+  section {
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    column-gap: var(--gutter);
+  }
+  h2 { margin-bottom: 0; }
+}
+
+/* Permissions and contact: term and description pairs */
+dl { margin: 0; }
+.perms, .contact {
+  display: grid;
+  grid-template-columns: minmax(9rem, 12rem) minmax(0, 1fr);
+}
+.perms dt, .perms dd, .contact dt, .contact dd {
+  margin: 0;
+  padding: 0.8rem 0;
+  border-top: 1px solid var(--line);
+}
+.perms dt, .contact dt { padding-right: 1rem; font-weight: 600; }
+.perms dt:nth-last-of-type(1), .perms dd:last-of-type,
+.contact dt:nth-last-of-type(1), .contact dd:last-of-type { border-bottom: 1px solid var(--line); }
+
+@media (max-width: 38rem) {
+  .perms, .contact { grid-template-columns: minmax(0, 1fr); }
+  .perms dt, .contact dt { padding-bottom: 0.1rem; }
+  .perms dd, .contact dd { border-top: 0; padding-top: 0; }
+  .perms dt:nth-last-of-type(1), .contact dt:nth-last-of-type(1) { border-bottom: 0; }
+}
+
+/* Links */
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Footer */
+.foot { margin-top: 1.5rem; color: var(--muted); font-size: 0.9375rem; }
+.foot p { margin: 0; }
+@media (min-width: 52rem) {
+  .foot { padding-left: calc(var(--rail) + var(--gutter)); }
+}
+
+@media print {
+  :root { --bg: #fff; --ink: #000; --muted: #333; --line: #bbb; --accent: #000; }
+  .page { padding: 0; }
+  a { text-decoration: underline; }
+  .foot { display: none; }
+}
