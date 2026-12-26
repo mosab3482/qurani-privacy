@@ -1,0 +1,35 @@
+name: Pages health check
+
+# The Google Play listing points at this site. If either page stops answering,
+# this run fails and GitHub emails the repository owner.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check both language versions
+        run: |
+          base="https://mosab3482.github.io/qurani-privacy"
+          fail=0
+          check() {
+            url="$1"; needle="$2"
+            code=$(curl -sS -L -o body.html -w '%{http_code}' --retry 3 --retry-delay 10 --max-time 30 "$url") || code=000
+            if [ "$code" != "200" ]; then
+              echo "::error::$url returned HTTP $code"; fail=1; return
+            fi
+            if ! grep -q "$needle" body.html; then
+              echo "::error::$url answered 200 but the policy text is missing"; fail=1; return
+            fi
+            echo "ok  $url"
+          }
+          check "$base/"    "collects no data about you"
+          check "$base/ar/" "لا يجمع أي بيانات عنك"
+          exit $fail
